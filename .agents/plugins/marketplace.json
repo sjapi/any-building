@@ -1,0 +1,19 @@
+{
+  "name": "any-building",
+  "interface": {
+    "displayName": "any-building"
+  },
+  "plugins": [
+    {
+      "name": "any-building",
+      "source": {
+        "source": "local",
+        "path": "./plugins/any-building"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Design"
+    }
+  ]
+}

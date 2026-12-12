@@ -1,0 +1,34 @@
+{
+  "name": "any-building",
+  "version": "0.1.0",
+  "description": "Make a stylized low-poly 3D model (GLB) of any real building or landmark: OpenStreetMap footprint and height, photos and satellite as evidence, a generator written for that building, preview renders, a 3D viewer page, credits and an optional Sketchfab upload.",
+  "author": {
+    "name": "sjapi"
+  },
+  "homepage": "https://github.com/sjapi/any-building",
+  "repository": "https://github.com/sjapi/any-building",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "gltf",
+    "glb",
+    "low-poly",
+    "architecture",
+    "openstreetmap",
+    "building",
+    "landmark"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "any-building",
+    "shortDescription": "3D model of any real building, just by asking.",
+    "developerName": "sjapi",
+    "category": "Design",
+    "websiteURL": "https://github.com/sjapi/any-building",
+    "defaultPrompt": [
+      "Make a 3D model of the Empire State Building.",
+      "Make a 3D model of my house: <address>.",
+      "Model this building: <OpenStreetMap link>."
+    ]
+  }
+}

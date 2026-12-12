@@ -2,7 +2,7 @@
 name: any-building
 description: Builds a stylized low-poly 3D model (GLB) of a real building or landmark from OpenStreetMap, photos and satellite reference, in the Tiny Yerevan look. Use it whenever someone asks to make, model or recreate a building in 3D - "make a 3D model of <building> in <city>", an address, coordinates, an OSM or Google Maps link, or their own photos - for houses, apartment blocks, Soviet khrushchyovkas, Stalinist and Haussmann facades, offices, towers, churches, theatres and odd city landmarks anywhere. Produces model.glb, preview renders, a local 3D viewer page and credits, with an optional Sketchfab upload.
 license: MIT
-compatibility: Needs uv (Python 3.10+ is fetched by uv) and internet access to OpenStreetMap (Nominatim, Overpass), Wikimedia Commons and Esri World Imagery. Node.js/npx is optional (Khronos glTF validator). No GPU or browser needed.
+compatibility: Works in any agent that runs shell commands and can view images (Claude Code, Codex, OpenCode). Needs uv (Python 3.10+ is fetched by uv) and internet access to OpenStreetMap (Nominatim, Overpass), Wikimedia Commons and Esri World Imagery. Node.js/npx is optional (Khronos glTF validator). No GPU or browser needed.
 metadata:
   version: "0.1.0"
   author: sjapi
@@ -25,8 +25,15 @@ closed and dressed.
 3. **Your generator** `<slug>/build_<slug>.py` - written fresh for each building: it imports the library and adds
    bespoke geometry wherever the building is unusual (round halls, odd roofs, arches, courtyards, towers).
 
-`<skill>` means the folder holding this SKILL.md. Run scripts with `uv run <skill>/scripts/NAME.py` from the user's
-working folder; each building gets `./<slug>/`.
+`<skill>` means the folder holding this SKILL.md (all paths below are relative to it; use its absolute path). Run
+scripts with `uv run <skill>/scripts/NAME.py` from the user's working folder; each building gets `./<slug>/`. This works
+in any agent that can run shell commands and view images (Claude Code, Codex, OpenCode, ...).
+
+**Network:** the scripts need the internet (OpenStreetMap, Wikimedia Commons, Esri, and PyPI for `uv`). If every
+request fails with a DNS / connection error at once, the agent's sandbox is blocking the network (Codex blocks it by
+default): tell the user how to allow it (Codex: `codex -c 'sandbox_workspace_write.network_access=true'`, or
+`network_access = true` under `[sandbox_workspace_write]` in `~/.codex/config.toml`) and stop. If `uv` cannot write its
+cache outside the workspace, set `UV_CACHE_DIR=./.uv-cache`.
 
 ## What the user gets
 

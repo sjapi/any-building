@@ -46,7 +46,16 @@ You need [Claude Code](https://claude.com/claude-code). Type these two lines int
 /plugin install any-building@any-building
 ```
 
-That's it. Using Codex, Cursor or claude.ai instead? See [docs/install.md](docs/install.md).
+That's it.
+
+**Codex or OpenCode?** One line in your terminal:
+
+```
+npx skills add sjapi/any-building -a codex -g      # Codex
+npx skills add sjapi/any-building -a opencode -g   # OpenCode
+```
+
+Codex needs internet access switched on, and Cursor and claude.ai work too: see [docs/install.md](docs/install.md).
 
 ## How to use
 
