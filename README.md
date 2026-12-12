@@ -1,4 +1,4 @@
-# tiny-buildings
+# any-building
 
 Turn any real building into a 3D model, just by asking.
 
@@ -22,8 +22,8 @@ The style is clean and low-poly, the same look as [Tiny Yerevan](https://tiny-ye
 You need [Claude Code](https://claude.com/claude-code). Type these two lines into it:
 
 ```
-/plugin marketplace add sjapi/tiny-buildings
-/plugin install tiny-buildings@tiny-buildings
+/plugin marketplace add sjapi/any-building
+/plugin install any-building@any-building
 ```
 
 That's it. Using Codex, Cursor or claude.ai instead? See [docs/install.md](docs/install.md).

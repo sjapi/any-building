@@ -1,10 +1,10 @@
 {
-  "name": "tiny-buildings",
+  "name": "any-building",
   "version": "0.1.0",
   "description": "Make a stylized low-poly 3D model (GLB) of a real building or landmark in the Tiny Yerevan look: OpenStreetMap footprint and height, photos and satellite as evidence, a short spec written by the agent, deterministic geometry, previews, a 3D viewer page, credits and optional Sketchfab upload.",
   "author": {"name": "sjapi"},
-  "homepage": "https://github.com/sjapi/tiny-buildings",
-  "repository": "https://github.com/sjapi/tiny-buildings",
+  "homepage": "https://github.com/sjapi/any-building",
+  "repository": "https://github.com/sjapi/any-building",
   "license": "MIT",
   "keywords": ["3d", "gltf", "glb", "low-poly", "architecture", "openstreetmap", "building", "landmark"]
 }

@@ -99,7 +99,7 @@ def main():
     if not inner.is_empty and inner.geom_type == 'Polygon':
         ImageDraw.Draw(mask_img).polygon([to_img(*p) for p in inner.exterior.coords], fill=255)
     cols = roof_colours(crop, np.asarray(mask_img) > 0)
-    tmp = Path(tempfile.gettempdir()) / 'tiny-buildings' / d.resolve().name
+    tmp = Path(tempfile.gettempdir()) / 'any-building' / d.resolve().name
     tmp.mkdir(parents=True, exist_ok=True)
     plain = crop.copy()
     ImageDraw.Draw(plain).text((6, plain.height - 16), CREDIT, fill=(255, 255, 255))

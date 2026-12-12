@@ -34,7 +34,7 @@ d = Path(a.dir).resolve()
 glb = d / 'model.glb'
 if not glb.exists():
     sys.exit(f'{glb} not found: build the model first')
-tmp = Path(tempfile.gettempdir()) / 'tiny-buildings' / d.name
+tmp = Path(tempfile.gettempdir()) / 'any-building' / d.name
 if a.photo:
     ref = Path(a.photo)
     view = a.view or ('hero' if a.hero else 'south')

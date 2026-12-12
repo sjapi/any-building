@@ -1,7 +1,7 @@
 {
  "model": "Opera and Ballet Theatre, Yerevan",
  "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
- "generator": "tiny-buildings (MIT)",
+ "generator": "any-building (MIT)",
  "data": [
   {
    "source": "OpenStreetMap",

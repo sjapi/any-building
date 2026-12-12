@@ -50,7 +50,7 @@ Output in your working folder:
 ```
 
 Optional Sketchfab upload (`SKETCHFAB_TOKEN` in the environment, dry run first) - see
-`plugins/tiny-buildings/skills/tiny-buildings/references/sketchfab.md`.
+`plugins/any-building/skills/any-building/references/sketchfab.md`.
 
 
 ## Examples in detail

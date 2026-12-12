@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["shapely>=2.1", "numpy", "pillow"]
 # ///
-"""Run a per-building generator (build_<slug>.py, written by the agent) with the tiny-buildings library on the
+"""Run a per-building generator (build_<slug>.py, written by the agent) with the any-building library on the
 path, then the shared output stage: model.glb, checks, previews, viewer.html, credits.json, build_report.json.
 
   uv run run_generator.py my-building/build_my_building.py

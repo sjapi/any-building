@@ -160,7 +160,7 @@ def draw_plan(path, polys, osm=None, report=None, size=900):
 # ----------------------------------------------------------------------------------------------------------------------
 VIEWER = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>__TITLE__ - tiny-buildings</title>
+<title>__TITLE__ - any-building</title>
 <style>html,body{margin:0;height:100%;background:#eef1f3;font:14px system-ui,sans-serif;color:#333}
 #c{width:100%;height:100%;display:block}#info{position:fixed;left:12px;bottom:10px;background:#fffc;padding:6px 10px;border-radius:8px;max-width:70%}
 #info b{font-size:15px}#info small{color:#666}</style>
@@ -233,7 +233,7 @@ def credits(spec, osm, photos_index=None):
             if p.get(k):
                 known[p[k]] = p
     out = {'model': spec.get('name'), 'style': 'Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)',
-           'generator': 'tiny-buildings (MIT)', 'data': [], 'photos': [], 'imagery': [], 'other': []}
+           'generator': 'any-building (MIT)', 'data': [], 'photos': [], 'imagery': [], 'other': []}
     if osm:
         out['data'].append({'source': 'OpenStreetMap', 'license': 'ODbL 1.0',
                             'attribution': '© OpenStreetMap contributors',

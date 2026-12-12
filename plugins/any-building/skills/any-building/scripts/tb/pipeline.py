@@ -60,7 +60,7 @@ def write_outputs(d, spec, osm, mesh, colours, report, polys, views=None, embed=
     cr = outputs.credits(spec, osm, json.loads(pj.read_text()) if pj.exists() else None)
     glb = d / 'model.glb'
     write_glb(glb, mesh.tris, colours, name=spec['name'],
-              copyright_text='Model: tiny-buildings, CC BY 4.0 suggested. ' + outputs.credits_line(cr))
+              copyright_text='Model: any-building, CC BY 4.0 suggested. ' + outputs.credits_line(cr))
     budget = spec.get('max_triangles') or 25000
     ok, lines = outputs.check_glb(glb, budget, osm)
     report['glb_check'] = lines

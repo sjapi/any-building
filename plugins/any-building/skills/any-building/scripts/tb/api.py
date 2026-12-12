@@ -1,4 +1,4 @@
-"""The tiny-buildings primitives API: what a per-building generator (build_<slug>.py) composes.
+"""The any-building primitives API: what a per-building generator (build_<slug>.py) composes.
 
     from tb.api import *
     m = Model(__file__, 'Charents St 4', city='Yerevan', colors={'wall': '#8f6c63', 'roof': '#c3c8bb'})

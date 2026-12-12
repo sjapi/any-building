@@ -1,7 +1,7 @@
 {
  "model": "Haussmann corner, Bd Haussmann x Rue Laffitte",
  "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
- "generator": "tiny-buildings (MIT)",
+ "generator": "any-building (MIT)",
  "data": [
   {
    "source": "OpenStreetMap",

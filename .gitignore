@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-plugins/tiny-buildings/evals/results/
+plugins/any-building/evals/results/
 **/evidence/photos/
 *.zip
 .env

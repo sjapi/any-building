@@ -1,7 +1,7 @@
 # The Tiny Yerevan look
 
 Tiny Yerevan (https://tiny-yerevan.sjapi.tech) is a hand-built tiny 3D map of Yerevan. Its models are crisp low-poly
-buildings with flat colours, true depth in every opening and roofs that copy the real ones. tiny-buildings
+buildings with flat colours, true depth in every opening and roofs that copy the real ones. any-building
 reproduces that look for any building. Credit the style as "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)".
 
 ## Contents

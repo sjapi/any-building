@@ -1,5 +1,5 @@
 ---
-name: tiny-buildings
+name: any-building
 description: Builds a stylized low-poly 3D model (GLB) of a real building or landmark from OpenStreetMap, photos and satellite reference, in the Tiny Yerevan look. Use it whenever someone asks to make, model or recreate a building in 3D - "make a 3D model of <building> in <city>", an address, coordinates, an OSM or Google Maps link, or their own photos - for houses, apartment blocks, Soviet khrushchyovkas, Stalinist and Haussmann facades, offices, towers, churches, theatres and odd city landmarks anywhere. Produces model.glb, preview renders, a local 3D viewer page and credits, with an optional Sketchfab upload.
 license: MIT
 compatibility: Needs uv (Python 3.10+ is fetched by uv) and internet access to OpenStreetMap (Nominatim, Overpass), Wikimedia Commons and Esri World Imagery. Node.js/npx is optional (Khronos glTF validator). No GPU or browser needed.
@@ -9,7 +9,7 @@ metadata:
   style: Tiny Yerevan (https://tiny-yerevan.sjapi.tech)
 ---
 
-# tiny-buildings
+# any-building
 
 Turn "make a 3D model of X in Y" into a crisp low-poly GLB in the Tiny Yerevan look: flat colours per material, no
 textures, real window reveals, frames, sills, cornices, balconies, a roof that copies the real one, every side

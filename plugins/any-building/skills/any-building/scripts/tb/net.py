@@ -7,7 +7,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-UA = 'tiny-buildings/0.1 (+https://github.com/sjapi/tiny-buildings)'
+UA = 'any-building/0.1 (+https://github.com/sjapi/any-building)'
 OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
             'https://overpass.kumi.systems/api/interpreter']
 _last = {}

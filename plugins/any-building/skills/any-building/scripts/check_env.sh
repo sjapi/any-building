@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks what tiny-buildings needs and prints the exact command for anything missing. Changes nothing.
+# Checks what any-building needs and prints the exact command for anything missing. Changes nothing.
 #   bash scripts/check_env.sh
 ok=1
 say() { printf '%-10s %s\n' "$1" "$2"; }

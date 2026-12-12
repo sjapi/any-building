@@ -156,7 +156,7 @@ def srgb_to_linear(hex_colour):
     return [float(x) for x in np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)] + [1.0]
 
 
-def write_glb(path, tris, colours, name='building', copyright_text=None, generator='tiny-buildings 0.1'):
+def write_glb(path, tris, colours, name='building', copyright_text=None, generator='any-building 0.1'):
     """tris: {material: [(a, b, c), ...]} in local ENU (x east, y north, z up); colours: {material: '#rrggbb'}.
     Writes one node per material under a named root; glTF axes are x = east, y = up, z = south."""
     blob = b''

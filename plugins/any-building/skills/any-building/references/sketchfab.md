@@ -12,7 +12,7 @@ Only when the user asks. Uploading publishes their model on a third-party site.
    `--private` for private models on paid plans, `--license by-sa` etc. to change the licence).
 5. The script waits for processing and writes `<slug>/sketchfab.json` with the uid and URL.
 
-Defaults: licence CC BY 4.0 (`by`), category architecture, tags `tiny-buildings, lowpoly, architecture, building,
+Defaults: licence CC BY 4.0 (`by`), category architecture, tags `any-building, lowpoly, architecture, building,
 stylized, <city>, <grammar>`, inspectable. Requests back off on 429/5xx.
 
 The OSM attribution must stay in the description (ODbL). If a photo the model relied on is CC BY-SA, the model is

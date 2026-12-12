@@ -1,0 +1,432 @@
+{
+ "parts": [
+  {
+   "id": "podium",
+   "floors": 1,
+   "wall_height": 6.5,
+   "base": 0.0,
+   "edges": [
+    {
+     "i": 0,
+     "len": 42.6,
+     "faces": "W",
+     "normal": [
+      -0.999,
+      0.04
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 28,
+     "kind": "curtain"
+    },
+    {
+     "i": 1,
+     "len": 15.8,
+     "faces": "S",
+     "normal": [
+      -0.035,
+      -0.999
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 10,
+     "kind": "curtain"
+    },
+    {
+     "i": 2,
+     "len": 0.9,
+     "faces": "W",
+     "normal": [
+      -0.999,
+      0.043
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "curtain"
+    },
+    {
+     "i": 3,
+     "len": 64.0,
+     "faces": "S",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 42,
+     "kind": "curtain"
+    },
+    {
+     "i": 4,
+     "len": 0.1,
+     "faces": "E",
+     "normal": [
+      1.0,
+      -0.027
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "curtain"
+    },
+    {
+     "i": 5,
+     "len": 4.8,
+     "faces": "S",
+     "normal": [
+      -0.019,
+      -1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 3,
+     "kind": "curtain"
+    },
+    {
+     "i": 6,
+     "len": 8.6,
+     "faces": "S",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 5,
+     "kind": "curtain"
+    },
+    {
+     "i": 7,
+     "len": 44.9,
+     "faces": "E",
+     "normal": [
+      1.0,
+      -0.027
+     ],
+     "street": true,
+     "road": "Տիգրան Մեծի պողոտա",
+     "party": 0.0,
+     "bays": 29,
+     "kind": "curtain"
+    },
+    {
+     "i": 8,
+     "len": 11.9,
+     "faces": "N",
+     "normal": [
+      0.014,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 7,
+     "kind": "curtain"
+    },
+    {
+     "i": 9,
+     "len": 63.4,
+     "faces": "N",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 42,
+     "kind": "curtain"
+    },
+    {
+     "i": 10,
+     "len": 1.5,
+     "faces": "W",
+     "normal": [
+      -1.0,
+      0.031
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "curtain"
+    },
+    {
+     "i": 11,
+     "len": 17.2,
+     "faces": "N",
+     "normal": [
+      0.024,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 11,
+     "kind": "curtain"
+    }
+   ],
+   "top": 7.1
+  },
+  {
+   "id": "north",
+   "floors": 1,
+   "wall_height": 5.5,
+   "base": 0.0,
+   "edges": [
+    {
+     "i": 0,
+     "len": 20.7,
+     "faces": "W",
+     "normal": [
+      -1.0,
+      0.031
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 13,
+     "kind": "ribbon"
+    },
+    {
+     "i": 1,
+     "len": 63.4,
+     "faces": "S",
+     "normal": [
+      0.0,
+      -1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 42,
+     "kind": "ribbon"
+    },
+    {
+     "i": 2,
+     "len": 1.4,
+     "faces": "N",
+     "normal": [
+      0.014,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "ribbon"
+    },
+    {
+     "i": 3,
+     "len": 16.1,
+     "faces": "E",
+     "normal": [
+      0.999,
+      -0.035
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 10,
+     "kind": "ribbon"
+    },
+    {
+     "i": 4,
+     "len": 29.7,
+     "faces": "N",
+     "normal": [
+      0.038,
+      0.999
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 19,
+     "kind": "ribbon"
+    },
+    {
+     "i": 5,
+     "len": 2.3,
+     "faces": "E",
+     "normal": [
+      1.0,
+      -0.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 1,
+     "kind": "ribbon"
+    },
+    {
+     "i": 6,
+     "len": 32.2,
+     "faces": "N",
+     "normal": [
+      0.035,
+      0.999
+     ],
+     "street": true,
+     "road": "primary_link",
+     "party": 0.0,
+     "bays": 21,
+     "kind": "ribbon"
+    }
+   ],
+   "top": 6.0
+  },
+  {
+   "id": "south",
+   "floors": 3,
+   "wall_height": 10.2,
+   "base": 0.0,
+   "edges": [
+    {
+     "i": 0,
+     "len": 33.4,
+     "faces": "E",
+     "normal": [
+      1.0,
+      -0.027
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 22,
+     "kind": "ribbon"
+    },
+    {
+     "i": 1,
+     "len": 64.0,
+     "faces": "N",
+     "normal": [
+      0.0,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 42,
+     "kind": "ribbon"
+    },
+    {
+     "i": 2,
+     "len": 30.7,
+     "faces": "W",
+     "normal": [
+      -0.999,
+      0.043
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 20,
+     "kind": "ribbon"
+    },
+    {
+     "i": 3,
+     "len": 17.9,
+     "faces": "SW",
+     "normal": [
+      -0.899,
+      -0.438
+     ],
+     "street": true,
+     "road": "Մովսես Խորենացու փողոց",
+     "party": 0.0,
+     "bays": 11,
+     "kind": "ribbon"
+    },
+    {
+     "i": 4,
+     "len": 16.6,
+     "faces": "W",
+     "normal": [
+      -0.931,
+      -0.364
+     ],
+     "street": true,
+     "road": "Մովսես Խորենացու փողոց",
+     "party": 0.0,
+     "bays": 11,
+     "kind": "ribbon"
+    },
+    {
+     "i": 5,
+     "len": 49.3,
+     "faces": "S",
+     "normal": [
+      -0.037,
+      -0.999
+     ],
+     "street": false,
+     "road": null,
+     "party": 1.0,
+     "bays": 32,
+     "kind": "ribbon"
+    },
+    {
+     "i": 6,
+     "len": 30.7,
+     "faces": "E",
+     "normal": [
+      0.999,
+      -0.043
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 20,
+     "kind": "ribbon"
+    }
+   ],
+   "top": 10.7
+  }
+ ],
+ "lod": 2,
+ "triangles": 12935,
+ "materials": {
+  "reveal": 3684,
+  "shop_frame": 2148,
+  "frame": 1680,
+  "wall_ground": 1338,
+  "mullion": 1062,
+  "trim": 564,
+  "step": 496,
+  "glass": 450,
+  "reveal_dark": 372,
+  "shop_glass": 358,
+  "wall": 240,
+  "soffit": 144,
+  "door": 124,
+  "parapet": 102,
+  "roof": 56,
+  "roof_trim": 51,
+  "spandrel": 28,
+  "roof_flat": 22,
+  "metal": 16
+ },
+ "glb_check": [
+  "GLB OK: 12935 triangles, 19 materials, 94.9 x 130.4 m footprint box, 32.3 m high, 465 KB",
+  "WARN the model is 32.3 m tall, much more than OSM suggests (12.8 m, osm levels x 3.2)"
+ ],
+ "detail_used": "high",
+ "previews": [
+  "previews/hero.jpg",
+  "previews/north.jpg",
+  "previews/east.jpg",
+  "previews/south.jpg",
+  "previews/west.jpg",
+  "previews/top.jpg"
+ ],
+ "seconds": 10.5
+}

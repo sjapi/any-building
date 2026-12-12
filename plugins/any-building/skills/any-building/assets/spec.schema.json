@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/sjapi/tiny-buildings/spec.schema.json",
- "title": "tiny-buildings spec",
+ "$id": "https://github.com/sjapi/any-building/spec.schema.json",
+ "title": "any-building spec",
  "type": "object",
  "additionalProperties": false,
  "required": [

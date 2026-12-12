@@ -31,7 +31,7 @@ LICENSES = {'by', 'by-sa', 'by-nd', 'by-nc', 'by-nc-sa', 'by-nc-nd', 'cc0'}
 
 def describe(spec, cr):
     lines = [f'{spec["name"]}' + (f', {spec["city"]}' if spec.get('city') else '') + '.',
-             'Stylized low-poly model made with tiny-buildings in the Tiny Yerevan style (https://tiny-yerevan.sjapi.tech).', '']
+             'Stylized low-poly model made with any-building in the Tiny Yerevan style (https://tiny-yerevan.sjapi.tech).', '']
     if spec.get('limits'):
         lines += [f'Limits: {spec["limits"]}', '']
     lines.append('Credits:')
@@ -47,7 +47,7 @@ def describe(spec, cr):
 
 
 def tags(spec):
-    raw = ['tiny-buildings', 'lowpoly', 'architecture', 'building', 'stylized', spec.get('city', ''), spec.get('grammar', '')]
+    raw = ['any-building', 'lowpoly', 'architecture', 'building', 'stylized', spec.get('city', ''), spec.get('grammar', '')]
     out = []
     for t in raw:
         t = re.sub(r'[^a-z0-9-]+', '-', str(t).lower()).strip('-')[:48]
