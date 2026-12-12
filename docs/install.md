@@ -67,6 +67,16 @@ cd plugins/any-building/skills && zip -r any-building.zip any-building
 
 claude.ai needs code execution with internet access to OpenStreetMap, Wikimedia Commons and Esri.
 
+## Updating
+
+New versions are listed in [CHANGELOG.md](../CHANGELOG.md).
+
+- **Claude Code:** run `claude plugin marketplace update any-building`, then `claude plugin update any-building@any-building`,
+  and restart Claude Code. (Or open `/plugin` inside Claude Code.)
+- **Installed with `npx skills`** (Codex, OpenCode, Cursor, ...): run the same `npx skills add sjapi/any-building ...`
+  command again to get the latest version.
+- **Codex plugin:** open `/plugins` in Codex, update or reinstall **any-building**, then start a new session.
+
 ## Check your setup
 
 ```
