@@ -1,0 +1,50 @@
+{
+ "model": "Empire State Building",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "any-building (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/34633854",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Empire State Building from Rockefeller Center.jpg",
+   "used_for": "setback silhouette, mast proportions",
+   "author": "Ad Meskens",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_from_Rockefeller_Center.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Empire State Building from Madison Square New York City, May 2014 - 023.jpg",
+   "used_for": "pier / window-strip rhythm, wall and mast colours, crown",
+   "author": "Another Believer",
+   "license": "CC BY-SA 4.0",
+   "date": "Taken on 28 May 2014",
+   "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_from_Madison_Square_New_York_City,_May_2014_-_023.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Empire State Building August 2021.jpg",
+   "used_for": "mast and antenna stages",
+   "author": "Kidfly182",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-08-19 11:20:14",
+   "url": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_August_2021.jpg"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "setback layout, roof colour",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": []
+}

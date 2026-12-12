@@ -55,14 +55,15 @@ Optional Sketchfab upload (`SKETCHFAB_TOKEN` in the environment, dry run first) 
 
 ## Examples in detail
 
-`examples/` has three end-to-end results made the way the skill instructs (generator, OSM extract, GLB, previews,
-viewer, credits). The same generators ship inside the skill as study material. Their viewer pages load `model.glb`
-next to them, so serve the folder: `python3 -m http.server -d examples` and open
-`http://localhost:8000/yerevan-opera/viewer.html`.
+`examples/` holds four finished results (generator, GLB, previews, viewer, credits). Each `viewer.html` has the model
+built in, so it opens straight from disk. The Empire State Building, the Sydney Opera House and the Taj Mahal were each
+made from scratch in a fresh session from one sentence ("make a 3D model of ..."), with no other help.
 
-| | building | approach | triangles |
-|---|---|---|---|
-| `yerevan-opera` | Opera and Ballet Theatre, Yerevan (Tamanian) - two round halls, colonnades, tall core | odd landmark: fitted circles, bespoke drums and colonnades | 21k |
-| `kyiv-khrushchyovka` | Ushynskoho St 5, Kyiv - a brick khrushchyovka | simple block from primitives: stairwell windows, balconies, hipped roof | 12k |
-| `paris-haussmann` | Boulevard Haussmann x Rue Laffitte, Paris - a Haussmann corner | presets for the facades + bespoke courtyard and firewall mansard | 17k |
+| | building | made from | triangles | time | cost |
+|---|---|---|---|---|---|
+| `empire-state-building` | Empire State Building, New York | one sentence | 12.7k | 7 min | $1.44 |
+| `sydney-opera-house` | Sydney Opera House | one sentence | 5.1k | 6 min | $1.15 |
+| `taj-mahal` | Taj Mahal, Agra | one sentence | 12.6k | 6 min | $1.30 |
+| `yerevan-opera` | Opera and Ballet Theatre, Yerevan | built while developing the skill | 20.6k | - | - |
 
+Cost is the Claude API usage of that session, as reported by Claude Code.

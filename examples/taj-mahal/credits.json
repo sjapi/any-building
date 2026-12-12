@@ -1,0 +1,47 @@
+{
+ "model": "Taj Mahal",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "any-building (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/375257537",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Taj Mahal India.jpg",
+   "used_for": "south front: pishtaq, stacked niches, dome / drum / chhatri proportions, minarets",
+   "author": "Fintan Corrigan of http://friendly-hotels.com",
+   "license": "CC BY-SA 4.0",
+   "date": "2014-09-24 12:21:28",
+   "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_India.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:TajMehel.jpg",
+   "used_for": "height ratios parapet / dome / finial, minaret balconies",
+   "author": "Dilip4starplus",
+   "license": "CC BY-SA 3.0",
+   "date": "Taken on 17 Septembe",
+   "url": "https://commons.wikimedia.org/wiki/File:TajMehel.jpg"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "layout on the plinth, marble colour",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap way/375257537 and its building:part ways/relations",
+   "used_for": "plinth outline, mausoleum octagon, dome, chhatri and minaret positions and heights"
+  }
+ ]
+}

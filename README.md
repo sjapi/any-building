@@ -2,11 +2,31 @@
 
 Turn any real building into a 3D model, just by asking.
 
-> *"Make a 3D model of the Opera House in Yerevan"*
+> *"Make a 3D model of the Empire State Building"*
 
 Your AI assistant finds the building on the map, looks at photos and satellite images, builds a 3D model, and checks it against the photos until it looks right.
 
-![Four models made by this skill: the Rossia Cinema in Yerevan, a Paris corner building, the Yerevan Opera, a Kyiv apartment block](examples/preview.jpg)
+## Examples
+
+Each of the first three was made from that one sentence, nothing else, in about 6–7 minutes.
+
+**Empire State Building, New York**
+
+![Empire State Building, made by any-building](examples/empire-state-building/previews/hero.jpg)
+
+**Sydney Opera House**
+
+![Sydney Opera House, made by any-building](examples/sydney-opera-house/previews/west.jpg)
+
+**Taj Mahal, Agra**
+
+![Taj Mahal, made by any-building](examples/taj-mahal/previews/hero.jpg)
+
+**Opera and Ballet Theatre, Yerevan**
+
+![Yerevan Opera, made by any-building](examples/yerevan-opera/previews/hero.jpg)
+
+To spin a model around, open its `viewer.html` in the [examples](examples) folder.
 
 ## What you get
 
