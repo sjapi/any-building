@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: yerevan-landmark
+description: An odd landmark by name; needs a per-building generator with bespoke geometry.
+tags: [e2e, network]
+runs: 1
+execution:
+  max_turns: 100
+  timeout_seconds: 2400
+  allowed_tools: [Skill, Bash, Read, Write, Edit, Glob, Grep]

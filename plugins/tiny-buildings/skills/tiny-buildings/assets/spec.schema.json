@@ -1,0 +1,2283 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/sjapi/tiny-buildings/spec.schema.json",
+ "title": "tiny-buildings spec",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "name",
+  "parts"
+ ],
+ "properties": {
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "city": {
+   "type": "string"
+  },
+  "osm": {
+   "type": "string"
+  },
+  "grammar": {
+   "enum": [
+    "classic",
+    "stalinist",
+    "soviet_panel",
+    "modern_glass",
+    "house",
+    "tower",
+    "church"
+   ]
+  },
+  "detail": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "max_triangles": {
+   "type": "integer",
+   "minimum": 1000,
+   "maximum": 200000
+  },
+  "colors": {
+   "type": "object",
+   "patternProperties": {
+    "^[a-z][a-z0-9_]*$": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+   },
+   "additionalProperties": false
+  },
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "floors"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+     },
+     "footprint": {
+      "description": "'osm' (the fetched target), 'osm:way/ID' (a part or neighbour in osm.json), 'part:ID', or an object",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "ring": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         },
+         "rect": {
+          "type": "object",
+          "required": [
+           "center",
+           "size"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "center": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "size": {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "angle": {
+            "type": "number"
+           }
+          }
+         },
+         "circle": {
+          "type": "object",
+          "required": [
+           "center",
+           "radius"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "center": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "sides": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 64
+           },
+           "rotate": {
+            "type": "number"
+           }
+          }
+         },
+         "clip": {},
+         "subtract": {
+          "type": "array"
+         },
+         "ref": {
+          "type": "string",
+          "description": "base footprint ('osm', 'osm:way/ID', 'part:ID') to clip / subtract from"
+         }
+        }
+       }
+      ]
+     },
+     "grammar": {
+      "enum": [
+       "classic",
+       "stalinist",
+       "soviet_panel",
+       "modern_glass",
+       "house",
+       "tower",
+       "church"
+      ]
+     },
+     "inset": {
+      "type": "number"
+     },
+     "simplify": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "base_height": {
+      "type": "number",
+      "minimum": 0
+     },
+     "floors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 150
+     },
+     "ground_floor_height": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 20
+     },
+     "floor_height": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 12
+     },
+     "floor_heights": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 1.5,
+       "maximum": 30
+      }
+     },
+     "facade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "classic",
+         "plain",
+         "panel",
+         "curtain",
+         "ribbon",
+         "blank"
+        ]
+       },
+       "bay_width": {
+        "type": "number",
+        "minimum": 0.8,
+        "maximum": 15
+       },
+       "bay_count": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "margin": {
+        "type": "number",
+        "minimum": 0
+       },
+       "window": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "w": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 8
+         },
+         "h": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 10
+         },
+         "sill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+         },
+         "shape": {
+          "enum": [
+           "rect",
+           "arch"
+          ]
+         },
+         "mullion": {
+          "type": "boolean"
+         },
+         "transom": {
+          "type": "boolean"
+         },
+         "reveal_depth": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1.5
+         }
+        }
+       },
+       "surrounds": {
+        "type": "boolean"
+       },
+       "surrounds_all": {
+        "type": "boolean"
+       },
+       "hoods": {
+        "type": "boolean"
+       },
+       "sills": {
+        "type": "boolean"
+       },
+       "balconies": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "style"
+         ],
+         "properties": {
+          "style": {
+           "enum": [
+            "iron",
+            "stone",
+            "soviet",
+            "soviet_glazed",
+            "loggia",
+            "glass",
+            "juliet"
+           ]
+          },
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "width": {
+           "anyOf": [
+            {
+             "type": "number",
+             "minimum": 0.5,
+             "maximum": 6
+            },
+            {
+             "const": "span"
+            }
+           ]
+          },
+          "depth": {
+           "type": "number",
+           "minimum": 0.3,
+           "maximum": 3
+          },
+          "door_w": {
+           "type": "number"
+          },
+          "street_only": {
+           "type": "boolean"
+          }
+         }
+        }
+       },
+       "ground": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "style": {
+          "enum": [
+           "shops",
+           "windows",
+           "glass",
+           "arcade",
+           "blank"
+          ]
+         },
+         "doors": {
+          "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "door_style": {
+          "enum": [
+           "door",
+           "portal",
+           "canopy"
+          ]
+         },
+         "door_w": {
+          "type": "number"
+         },
+         "door_h": {
+          "type": "number"
+         },
+         "arched_doors": {
+          "type": "boolean"
+         },
+         "arched_shops": {
+          "type": "boolean"
+         },
+         "shop_w": {
+          "type": "number"
+         },
+         "awnings": {
+          "type": "boolean"
+         },
+         "rusticated": {
+          "type": "boolean"
+         },
+         "plinth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+         },
+         "pier": {
+          "type": "number"
+         },
+         "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "w": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 10
+           },
+           "sill": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+           },
+           "shape": {
+            "enum": [
+             "rect",
+             "arch"
+            ]
+           },
+           "mullion": {
+            "type": "boolean"
+           },
+           "transom": {
+            "type": "boolean"
+           },
+           "reveal_depth": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 1.5
+           }
+          }
+         }
+        }
+       },
+       "bands": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "panel_joints": {
+        "type": "boolean"
+       },
+       "blank_bays": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "blank_floors": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "spandrel_h": {
+        "type": "number"
+       },
+       "mullion_pitch": {
+        "type": "number"
+       },
+       "floor_overrides": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "window": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "w": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 8
+            },
+            "h": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 10
+            },
+            "sill": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10
+            },
+            "shape": {
+             "enum": [
+              "rect",
+              "arch"
+             ]
+            },
+            "mullion": {
+             "type": "boolean"
+            },
+            "transom": {
+             "type": "boolean"
+            },
+            "reveal_depth": {
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 1.5
+            }
+           }
+          },
+          "surrounds": {
+           "type": "boolean"
+          },
+          "hoods": {
+           "type": "boolean"
+          },
+          "sills": {
+           "type": "boolean"
+          },
+          "blank": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "street": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "classic",
+         "plain",
+         "panel",
+         "curtain",
+         "ribbon",
+         "blank"
+        ]
+       },
+       "bay_width": {
+        "type": "number",
+        "minimum": 0.8,
+        "maximum": 15
+       },
+       "bay_count": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "margin": {
+        "type": "number",
+        "minimum": 0
+       },
+       "window": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "w": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 8
+         },
+         "h": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 10
+         },
+         "sill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+         },
+         "shape": {
+          "enum": [
+           "rect",
+           "arch"
+          ]
+         },
+         "mullion": {
+          "type": "boolean"
+         },
+         "transom": {
+          "type": "boolean"
+         },
+         "reveal_depth": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1.5
+         }
+        }
+       },
+       "surrounds": {
+        "type": "boolean"
+       },
+       "surrounds_all": {
+        "type": "boolean"
+       },
+       "hoods": {
+        "type": "boolean"
+       },
+       "sills": {
+        "type": "boolean"
+       },
+       "balconies": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "style"
+         ],
+         "properties": {
+          "style": {
+           "enum": [
+            "iron",
+            "stone",
+            "soviet",
+            "soviet_glazed",
+            "loggia",
+            "glass",
+            "juliet"
+           ]
+          },
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "width": {
+           "anyOf": [
+            {
+             "type": "number",
+             "minimum": 0.5,
+             "maximum": 6
+            },
+            {
+             "const": "span"
+            }
+           ]
+          },
+          "depth": {
+           "type": "number",
+           "minimum": 0.3,
+           "maximum": 3
+          },
+          "door_w": {
+           "type": "number"
+          },
+          "street_only": {
+           "type": "boolean"
+          }
+         }
+        }
+       },
+       "ground": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "style": {
+          "enum": [
+           "shops",
+           "windows",
+           "glass",
+           "arcade",
+           "blank"
+          ]
+         },
+         "doors": {
+          "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "door_style": {
+          "enum": [
+           "door",
+           "portal",
+           "canopy"
+          ]
+         },
+         "door_w": {
+          "type": "number"
+         },
+         "door_h": {
+          "type": "number"
+         },
+         "arched_doors": {
+          "type": "boolean"
+         },
+         "arched_shops": {
+          "type": "boolean"
+         },
+         "shop_w": {
+          "type": "number"
+         },
+         "awnings": {
+          "type": "boolean"
+         },
+         "rusticated": {
+          "type": "boolean"
+         },
+         "plinth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+         },
+         "pier": {
+          "type": "number"
+         },
+         "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "w": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 10
+           },
+           "sill": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+           },
+           "shape": {
+            "enum": [
+             "rect",
+             "arch"
+            ]
+           },
+           "mullion": {
+            "type": "boolean"
+           },
+           "transom": {
+            "type": "boolean"
+           },
+           "reveal_depth": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 1.5
+           }
+          }
+         }
+        }
+       },
+       "bands": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "panel_joints": {
+        "type": "boolean"
+       },
+       "blank_bays": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "blank_floors": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "spandrel_h": {
+        "type": "number"
+       },
+       "mullion_pitch": {
+        "type": "number"
+       },
+       "floor_overrides": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "window": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "w": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 8
+            },
+            "h": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 10
+            },
+            "sill": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10
+            },
+            "shape": {
+             "enum": [
+              "rect",
+              "arch"
+             ]
+            },
+            "mullion": {
+             "type": "boolean"
+            },
+            "transom": {
+             "type": "boolean"
+            },
+            "reveal_depth": {
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 1.5
+            }
+           }
+          },
+          "surrounds": {
+           "type": "boolean"
+          },
+          "hoods": {
+           "type": "boolean"
+          },
+          "sills": {
+           "type": "boolean"
+          },
+          "blank": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "other": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "classic",
+         "plain",
+         "panel",
+         "curtain",
+         "ribbon",
+         "blank"
+        ]
+       },
+       "bay_width": {
+        "type": "number",
+        "minimum": 0.8,
+        "maximum": 15
+       },
+       "bay_count": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "margin": {
+        "type": "number",
+        "minimum": 0
+       },
+       "window": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "w": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 8
+         },
+         "h": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 10
+         },
+         "sill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+         },
+         "shape": {
+          "enum": [
+           "rect",
+           "arch"
+          ]
+         },
+         "mullion": {
+          "type": "boolean"
+         },
+         "transom": {
+          "type": "boolean"
+         },
+         "reveal_depth": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1.5
+         }
+        }
+       },
+       "surrounds": {
+        "type": "boolean"
+       },
+       "surrounds_all": {
+        "type": "boolean"
+       },
+       "hoods": {
+        "type": "boolean"
+       },
+       "sills": {
+        "type": "boolean"
+       },
+       "balconies": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "style"
+         ],
+         "properties": {
+          "style": {
+           "enum": [
+            "iron",
+            "stone",
+            "soviet",
+            "soviet_glazed",
+            "loggia",
+            "glass",
+            "juliet"
+           ]
+          },
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "width": {
+           "anyOf": [
+            {
+             "type": "number",
+             "minimum": 0.5,
+             "maximum": 6
+            },
+            {
+             "const": "span"
+            }
+           ]
+          },
+          "depth": {
+           "type": "number",
+           "minimum": 0.3,
+           "maximum": 3
+          },
+          "door_w": {
+           "type": "number"
+          },
+          "street_only": {
+           "type": "boolean"
+          }
+         }
+        }
+       },
+       "ground": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "style": {
+          "enum": [
+           "shops",
+           "windows",
+           "glass",
+           "arcade",
+           "blank"
+          ]
+         },
+         "doors": {
+          "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "door_style": {
+          "enum": [
+           "door",
+           "portal",
+           "canopy"
+          ]
+         },
+         "door_w": {
+          "type": "number"
+         },
+         "door_h": {
+          "type": "number"
+         },
+         "arched_doors": {
+          "type": "boolean"
+         },
+         "arched_shops": {
+          "type": "boolean"
+         },
+         "shop_w": {
+          "type": "number"
+         },
+         "awnings": {
+          "type": "boolean"
+         },
+         "rusticated": {
+          "type": "boolean"
+         },
+         "plinth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+         },
+         "pier": {
+          "type": "number"
+         },
+         "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "w": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 10
+           },
+           "sill": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+           },
+           "shape": {
+            "enum": [
+             "rect",
+             "arch"
+            ]
+           },
+           "mullion": {
+            "type": "boolean"
+           },
+           "transom": {
+            "type": "boolean"
+           },
+           "reveal_depth": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 1.5
+           }
+          }
+         }
+        }
+       },
+       "bands": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "panel_joints": {
+        "type": "boolean"
+       },
+       "blank_bays": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "blank_floors": {
+        "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         {
+          "type": "boolean"
+         }
+        ]
+       },
+       "spandrel_h": {
+        "type": "number"
+       },
+       "mullion_pitch": {
+        "type": "number"
+       },
+       "floor_overrides": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "floors": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "bays": {
+           "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "integer"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             }
+            },
+            {
+             "type": "boolean"
+            }
+           ]
+          },
+          "window": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "w": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 8
+            },
+            "h": {
+             "type": "number",
+             "minimum": 0.2,
+             "maximum": 10
+            },
+            "sill": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10
+            },
+            "shape": {
+             "enum": [
+              "rect",
+              "arch"
+             ]
+            },
+            "mullion": {
+             "type": "boolean"
+            },
+            "transom": {
+             "type": "boolean"
+            },
+            "reveal_depth": {
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 1.5
+            }
+           }
+          },
+          "surrounds": {
+           "type": "boolean"
+          },
+          "hoods": {
+           "type": "boolean"
+          },
+          "sills": {
+           "type": "boolean"
+          },
+          "blank": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "edges": {
+      "type": "object",
+      "patternProperties": {
+       "^[0-9]+$": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "enum": [
+           "classic",
+           "plain",
+           "panel",
+           "curtain",
+           "ribbon",
+           "blank"
+          ]
+         },
+         "bay_width": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 15
+         },
+         "bay_count": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "margin": {
+          "type": "number",
+          "minimum": 0
+         },
+         "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "w": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 10
+           },
+           "sill": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+           },
+           "shape": {
+            "enum": [
+             "rect",
+             "arch"
+            ]
+           },
+           "mullion": {
+            "type": "boolean"
+           },
+           "transom": {
+            "type": "boolean"
+           },
+           "reveal_depth": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 1.5
+           }
+          }
+         },
+         "surrounds": {
+          "type": "boolean"
+         },
+         "surrounds_all": {
+          "type": "boolean"
+         },
+         "hoods": {
+          "type": "boolean"
+         },
+         "sills": {
+          "type": "boolean"
+         },
+         "balconies": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "style"
+           ],
+           "properties": {
+            "style": {
+             "enum": [
+              "iron",
+              "stone",
+              "soviet",
+              "soviet_glazed",
+              "loggia",
+              "glass",
+              "juliet"
+             ]
+            },
+            "floors": {
+             "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "integer"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "integer"
+               }
+              },
+              {
+               "type": "boolean"
+              }
+             ]
+            },
+            "bays": {
+             "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "integer"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "integer"
+               }
+              },
+              {
+               "type": "boolean"
+              }
+             ]
+            },
+            "width": {
+             "anyOf": [
+              {
+               "type": "number",
+               "minimum": 0.5,
+               "maximum": 6
+              },
+              {
+               "const": "span"
+              }
+             ]
+            },
+            "depth": {
+             "type": "number",
+             "minimum": 0.3,
+             "maximum": 3
+            },
+            "door_w": {
+             "type": "number"
+            },
+            "street_only": {
+             "type": "boolean"
+            }
+           }
+          }
+         },
+         "ground": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "style": {
+            "enum": [
+             "shops",
+             "windows",
+             "glass",
+             "arcade",
+             "blank"
+            ]
+           },
+           "doors": {
+            "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+            "anyOf": [
+             {
+              "type": "string"
+             },
+             {
+              "type": "integer"
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "integer"
+              }
+             },
+             {
+              "type": "boolean"
+             }
+            ]
+           },
+           "door_style": {
+            "enum": [
+             "door",
+             "portal",
+             "canopy"
+            ]
+           },
+           "door_w": {
+            "type": "number"
+           },
+           "door_h": {
+            "type": "number"
+           },
+           "arched_doors": {
+            "type": "boolean"
+           },
+           "arched_shops": {
+            "type": "boolean"
+           },
+           "shop_w": {
+            "type": "number"
+           },
+           "awnings": {
+            "type": "boolean"
+           },
+           "rusticated": {
+            "type": "boolean"
+           },
+           "plinth": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3
+           },
+           "pier": {
+            "type": "number"
+           },
+           "window": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "w": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 8
+             },
+             "h": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 10
+             },
+             "sill": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+             },
+             "shape": {
+              "enum": [
+               "rect",
+               "arch"
+              ]
+             },
+             "mullion": {
+              "type": "boolean"
+             },
+             "transom": {
+              "type": "boolean"
+             },
+             "reveal_depth": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 1.5
+             }
+            }
+           }
+          }
+         },
+         "bands": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         "panel_joints": {
+          "type": "boolean"
+         },
+         "blank_bays": {
+          "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "blank_floors": {
+          "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "integer"
+            }
+           },
+           {
+            "type": "boolean"
+           }
+          ]
+         },
+         "spandrel_h": {
+          "type": "number"
+         },
+         "mullion_pitch": {
+          "type": "number"
+         },
+         "floor_overrides": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "floors": {
+             "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "integer"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "integer"
+               }
+              },
+              {
+               "type": "boolean"
+              }
+             ]
+            },
+            "bays": {
+             "description": "bay/floor selector: 'all' | 'none' | 'center' | 'ends' | 'inner' | 'odd' | 'even' | 'every N' | 'every N from K' | 'A-B' | 'upper' | 'top' | [ints, negative from the end]",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "integer"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "integer"
+               }
+              },
+              {
+               "type": "boolean"
+              }
+             ]
+            },
+            "window": {
+             "type": "object",
+             "additionalProperties": false,
+             "properties": {
+              "w": {
+               "type": "number",
+               "minimum": 0.2,
+               "maximum": 8
+              },
+              "h": {
+               "type": "number",
+               "minimum": 0.2,
+               "maximum": 10
+              },
+              "sill": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 10
+              },
+              "shape": {
+               "enum": [
+                "rect",
+                "arch"
+               ]
+              },
+              "mullion": {
+               "type": "boolean"
+              },
+              "transom": {
+               "type": "boolean"
+              },
+              "reveal_depth": {
+               "type": "number",
+               "minimum": 0.02,
+               "maximum": 1.5
+              }
+             }
+            },
+            "surrounds": {
+             "type": "boolean"
+            },
+            "hoods": {
+             "type": "boolean"
+            },
+            "sills": {
+             "type": "boolean"
+            },
+            "blank": {
+             "type": "boolean"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "street_edges": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "party_walls": {
+      "enum": [
+       "blank",
+       "windows"
+      ]
+     },
+     "cornice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "enum": [
+         "classic",
+         "simple",
+         "none"
+        ]
+       },
+       "depth": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 3
+       }
+      }
+     },
+     "roof": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "enum": [
+         "flat",
+         "none",
+         "hipped",
+         "pyramid",
+         "mansard",
+         "gable",
+         "shed",
+         "dome",
+         "onion",
+         "cone"
+        ]
+       },
+       "pitch": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 80
+       },
+       "overhang": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2
+       },
+       "parapet": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4
+       },
+       "parapet_w": {
+        "type": "number"
+       },
+       "ridge_height": {
+        "type": "number",
+        "minimum": 0
+       },
+       "ridge": {
+        "enum": [
+         "long",
+         "short"
+        ]
+       },
+       "lower_pitch": {
+        "type": "number"
+       },
+       "upper_pitch": {
+        "type": "number"
+       },
+       "height": {
+        "type": "number"
+       },
+       "radius": {
+        "type": "number"
+       },
+       "sides": {
+        "type": "integer"
+       },
+       "step": {
+        "type": "number"
+       },
+       "dormers": {
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "edges": {
+            "anyOf": [
+             {
+              "enum": [
+               "street",
+               "all"
+              ]
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "integer"
+              }
+             }
+            ]
+           },
+           "w": {
+            "type": "number"
+           },
+           "h": {
+            "type": "number"
+           },
+           "every": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "style": {
+            "enum": [
+             "gable",
+             "flat",
+             "arch"
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "join": {
+        "type": "boolean",
+        "description": "share one roof surface with touching parts of the same roof type, eave height and pitch (default true)"
+       }
+      }
+     },
+     "note": {
+      "type": "string"
+     },
+     "colors": {
+      "type": "object",
+      "description": "colour roles that differ on this part (e.g. its own roof)",
+      "patternProperties": {
+       "^[a-z][a-z0-9_]*$": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  },
+  "extras": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "type": {
+      "enum": [
+       "box",
+       "chimney",
+       "cylinder",
+       "drum",
+       "spire",
+       "cone",
+       "dome",
+       "onion",
+       "pyramid",
+       "cross",
+       "prism"
+      ]
+     },
+     "id": {
+      "type": "string"
+     },
+     "at": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     "part": {
+      "type": "string"
+     },
+     "z": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "number (m), '<part id>' = its eave height, '<part id>+1.5', or 'roof:<part id>' = the roof surface at this point"
+     },
+     "size": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      ]
+     },
+     "radius": {
+      "type": "number"
+     },
+     "height": {
+      "type": "number"
+     },
+     "sides": {
+      "type": "integer"
+     },
+     "angle": {
+      "type": "number"
+     },
+     "windows": {
+      "type": "integer"
+     },
+     "roof": {
+      "enum": [
+       "cone",
+       "dome",
+       "onion"
+      ]
+     },
+     "roof_height": {
+      "type": "number"
+     },
+     "roof_color": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "ring": {
+      "type": "array"
+     },
+     "note": {
+      "type": "string"
+     },
+     "at_frac": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": -0.5,
+       "maximum": 0.5
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "position as fractions of the part's minimum rectangle: [along the long side, across], 0,0 = centre"
+     }
+    }
+   }
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "source"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "photo",
+       "imagery",
+       "web",
+       "user",
+       "osm",
+       "other"
+      ]
+     },
+     "source": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "author": {
+      "type": "string"
+     },
+     "license": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "used_for": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "limits": {
+   "type": "string"
+  },
+  "camera": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "hero_azimuth": {
+     "type": "number",
+     "description": "compass direction from the building to the camera, degrees"
+    },
+    "hero_elevation": {
+     "type": "number",
+     "minimum": 5,
+     "maximum": 85
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tiny-buildings",
+  "owner": {"name": "sjapi"},
+  "metadata": {"description": "Stylized low-poly 3D models (GLB) of real buildings in the Tiny Yerevan look."},
+  "plugins": [
+    {
+      "name": "tiny-buildings",
+      "source": "./plugins/tiny-buildings",
+      "description": "Make a low-poly 3D model (GLB) of any real building or landmark from OpenStreetMap, photos and satellite reference, with previews, a viewer and credits.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["3d", "gltf", "glb", "low-poly", "architecture", "openstreetmap", "building", "sketchfab"],
+      "category": "design"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: paris-from-osm-link
+description: Start from an OpenStreetMap relation link; Haussmann corner with a mansard.
+tags: [e2e, network]
+runs: 1
+execution:
+  max_turns: 80
+  timeout_seconds: 1800
+  allowed_tools: [Skill, Bash, Read, Write, Edit, Glob, Grep]

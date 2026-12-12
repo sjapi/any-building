@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: house-from-hints
+description: No address - a hand-described house; must use a drawn footprint and the house grammar.
+tags: [offline]
+runs: 1
+execution:
+  max_turns: 50
+  timeout_seconds: 900
+  allowed_tools: [Skill, Bash, Read, Write, Edit, Glob, Grep]

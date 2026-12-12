@@ -1,0 +1,170 @@
+{
+ "name": "Charents St 4",
+ "slug": "charents-st-4",
+ "city": "Yerevan",
+ "osm": "osm.json",
+ "grammar": "classic",
+ "colors": {
+  "wall": "#8f6c63",
+  "wall_ground": "#86655d",
+  "trim": "#a4857b",
+  "roof": "#c3c8bb",
+  "frame": "#e8e4dc",
+  "plinth": "#5f5955",
+  "shop_glass": "#2c3a44",
+  "shop_frame": "#24402e",
+  "balcony": "#a4857b",
+  "door": "#6b3a2c"
+ },
+ "parts": [
+  {
+   "id": "main",
+   "footprint": {
+    "ref": "osm",
+    "subtract": [
+     {
+      "ring": [
+       [
+        -27,
+        25
+       ],
+       [
+        -7,
+        25
+       ],
+       [
+        -7,
+        9
+       ],
+       [
+        -21,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "floors": 5,
+   "ground_floor_height": 4.0,
+   "floor_height": 3.2,
+   "facade": {
+    "bay_width": 3.2,
+    "window": {
+     "w": 1.3,
+     "h": 1.8,
+     "sill": 0.9
+    },
+    "surrounds": false,
+    "bands": [
+     1
+    ],
+    "balconies": [
+     {
+      "style": "iron",
+      "floors": [
+       2,
+       3,
+       4
+      ],
+      "bays": "every 4 from 2"
+     }
+    ]
+   },
+   "street": {
+    "ground": {
+     "style": "shops",
+     "doors": "every 6 from 3",
+     "door_style": "door"
+    }
+   },
+   "cornice": {
+    "type": "simple",
+    "depth": 0.6
+   },
+   "roof": {
+    "type": "hipped",
+    "pitch": 22
+   }
+  },
+  {
+   "id": "nw",
+   "footprint": {
+    "ring": [
+     [
+      -27,
+      25
+     ],
+     [
+      -7,
+      25
+     ],
+     [
+      -7,
+      9
+     ],
+     [
+      -21,
+      9
+     ]
+    ],
+    "clip": "osm"
+   },
+   "floors": 5,
+   "ground_floor_height": 4.0,
+   "floor_height": 3.2,
+   "facade": {
+    "bay_width": 3.2,
+    "window": {
+     "w": 1.3,
+     "h": 1.8,
+     "sill": 0.9
+    },
+    "surrounds": false,
+    "bands": [
+     1
+    ]
+   },
+   "street": {
+    "ground": {
+     "style": "shops"
+    }
+   },
+   "cornice": {
+    "type": "simple",
+    "depth": 0.6
+   },
+   "colors": {
+    "roof": "#8a5a44"
+   },
+   "roof": {
+    "type": "hipped",
+    "pitch": 28
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "type": "osm",
+   "source": "OpenStreetMap way/31868910",
+   "used_for": "footprint, 5 levels"
+  },
+  {
+   "type": "photo",
+   "source": "Wikimedia Commons",
+   "title": "File:Plaque of Perch Boshnagyan - 4 Charents Street, Yerevan.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Plaque_of_Perch_Boshnagyan_-_4_Charents_Street,_Yerevan.jpg",
+   "license": "CC BY-SA 4.0",
+   "used_for": "wall: polychrome mauve-brown tuff ashlar"
+  },
+  {
+   "type": "imagery",
+   "source": "Esri World Imagery",
+   "used_for": "roof colours and the brown roof section at the north-west corner"
+  }
+ ],
+ "camera": {
+  "hero_azimuth": 195,
+  "hero_elevation": 42
+ },
+ "notes": "Compared with the Tiny Yerevan hand-built model (same courtyard U, hipped light-grey sheet roofs, brown roof at the north-west jog)."
+}

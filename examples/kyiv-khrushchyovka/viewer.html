@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ushynskoho St 5, Kyiv (brick khrushchyovka) - tiny-buildings</title>
+<style>html,body{margin:0;height:100%;background:#eef1f3;font:14px system-ui,sans-serif;color:#333}
+#c{width:100%;height:100%;display:block}#info{position:fixed;left:12px;bottom:10px;background:#fffc;padding:6px 10px;border-radius:8px;max-width:70%}
+#info b{font-size:15px}#info small{color:#666}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><canvas id="c"></canvas><div id="info"><b>Ushynskoho St 5, Kyiv (brick khrushchyovka)</b><br><small>© OpenStreetMap contributors (ODbL) · photo: Seryevm (CC BY-SA 3.0) · photo: PolaBondaruk (CC BY-SA 4.0) · reference imagery: Powered by Esri · style: Tiny Yerevan</small></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const SRC = "model.glb";
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdde8ee);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 5000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;
+scene.add(new THREE.HemisphereLight(0xeef4ff, 0xb8ab95, 1.6));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.4);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun); scene.add(sun.target);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshLambertMaterial({ color: 0xd6d0c2 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const url = SRC.startsWith('data:') ? SRC : new URL(SRC, location.href).href;
+new GLTFLoader().load(url, (g) => {
+  const m = g.scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  scene.add(m);
+  const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const r = size.length() / 2;
+  ground.scale.setScalar(r * 4); ground.position.set(c.x, box.min.y - 0.02, c.z);
+  sun.position.set(c.x - r * 1.2, c.y + r * 1.8, c.z + r * 1.6); sun.target.position.copy(c);
+  const sc = sun.shadow.camera; sc.left = sc.bottom = -r * 1.5; sc.right = sc.top = r * 1.5; sc.near = 0.1; sc.far = r * 6; sc.updateProjectionMatrix();
+  controls.target.copy(c); camera.position.set(c.x - r * 1.5, c.y + r * 0.9, c.z + r * 1.7); camera.far = r * 20; camera.updateProjectionMatrix();
+}, undefined, (e) => { document.getElementById('info').innerHTML += '<br>Could not load the model: ' + e.message + ' (open this page over http, or rebuild it with the model embedded)'; });
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script></body></html>

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: validator-output
+description: The spec passes validation and the validator output is saved for grading.
+tags: [network]
+runs: 1
+execution:
+  max_turns: 70
+  timeout_seconds: 1500
+  allowed_tools: [Skill, Bash, Read, Write, Edit, Glob, Grep]

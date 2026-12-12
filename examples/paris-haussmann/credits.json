@@ -1,0 +1,38 @@
+{
+ "model": "Haussmann corner, Bd Haussmann x Rue Laffitte",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "tiny-buildings (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/relation/1085204",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:France - Paris, Rue Laffitte - panoramio.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:France_-_Paris,_Rue_Laffitte_-_panoramio.jpg",
+   "used_for": "limestone colour, iron balconies of Rue Laffitte",
+   "author": "randreu",
+   "license": "CC BY 3.0",
+   "date": "Taken on 19 August 2"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "zinc roof colour, dormer rows, courtyard position, party walls",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap relation/1085204",
+   "used_for": "footprint, 8 levels"
+  }
+ ]
+}

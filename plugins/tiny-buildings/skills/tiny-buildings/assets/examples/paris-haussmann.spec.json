@@ -1,0 +1,156 @@
+{
+ "name": "Haussmann corner, Bd Haussmann x Rue Laffitte",
+ "slug": "paris-haussmann",
+ "city": "Paris",
+ "osm": "osm.json",
+ "grammar": "classic",
+ "colors": {
+  "wall": "#d8cdb8",
+  "wall_ground": "#cfc3ad",
+  "trim": "#e4dbc9",
+  "roof": "#878e92",
+  "roof_flat": "#7d8488",
+  "frame": "#efece4",
+  "glass": "#3a4650",
+  "railing": "#1f1f22",
+  "shop_glass": "#27323b",
+  "shop_frame": "#1c2a33",
+  "plinth": "#b9ad97",
+  "dormer": "#e4dbc9",
+  "door": "#2f3a34"
+ },
+ "parts": [
+  {
+   "id": "main",
+   "footprint": "osm",
+   "floors": 6,
+   "floor_heights": [
+    4.3,
+    3.0,
+    3.5,
+    3.2,
+    3.1,
+    2.9
+   ],
+   "facade": {
+    "bay_width": 3.1,
+    "margin": 0.8,
+    "window": {
+     "w": 1.25,
+     "h": 2.35,
+     "sill": 0.35
+    },
+    "surrounds": true,
+    "bands": [
+     2,
+     5
+    ],
+    "hoods": true,
+    "floor_overrides": [
+     {
+      "floors": [
+       1
+      ],
+      "window": {
+       "h": 1.7,
+       "sill": 0.6
+      },
+      "hoods": false
+     },
+     {
+      "floors": [
+       5
+      ],
+      "hoods": false
+     }
+    ],
+    "balconies": [
+     {
+      "style": "iron",
+      "floors": [
+       2,
+       5
+      ],
+      "width": "span",
+      "depth": 0.7,
+      "street_only": true
+     },
+     {
+      "style": "juliet",
+      "floors": [
+       3,
+       4
+      ],
+      "street_only": true
+     }
+    ]
+   },
+   "street": {
+    "ground": {
+     "style": "shops",
+     "doors": "every 5 from 2",
+     "door_style": "portal",
+     "rusticated": true,
+     "plinth": 0.3
+    }
+   },
+   "other": {
+    "surrounds": false,
+    "hoods": false,
+    "bands": []
+   },
+   "cornice": {
+    "type": "classic",
+    "depth": 0.9
+   },
+   "roof": {
+    "type": "mansard",
+    "height": 3.6,
+    "lower_pitch": 62,
+    "upper_pitch": 14,
+    "dormers": {
+     "edges": "street",
+     "w": 1.1,
+     "h": 1.6,
+     "style": "arch"
+    }
+   },
+   "street_edges": [
+    0,
+    16,
+    17
+   ],
+   "edges": {
+    "17": {
+     "margin": 0.4,
+     "ground": {
+      "style": "shops",
+      "doors": "none",
+      "rusticated": true,
+      "plinth": 0.3
+     }
+    }
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "type": "osm",
+   "source": "OpenStreetMap relation/1085204",
+   "used_for": "footprint, 8 levels (6 + 2 in the mansard)"
+  },
+  {
+   "type": "photo",
+   "source": "Wikimedia Commons",
+   "title": "File:France - Paris, Rue Laffitte - panoramio.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:France_-_Paris,_Rue_Laffitte_-_panoramio.jpg",
+   "used_for": "limestone colour, iron balconies of Rue Laffitte"
+  },
+  {
+   "type": "imagery",
+   "source": "Esri World Imagery",
+   "used_for": "zinc roof colour, dormer rows along both streets, light well"
+  }
+ ],
+ "limits": "Party-wall sides get the same mansard slope as the street sides (real Paris roofs rise straight along party walls). The light well is simplified to the OSM notch."
+}

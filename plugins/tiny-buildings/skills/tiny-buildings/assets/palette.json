@@ -1,0 +1,45 @@
+{
+ "_note": "Starting colours only. Always check against photos (walls) and the satellite (roofs) of the actual building.",
+ "walls": {
+  "yerevan pink tuff": "#d9a48c",
+  "yerevan orange tuff": "#c98256",
+  "yerevan red-brown tuff": "#9c5a45",
+  "yerevan mauve polychrome tuff": "#8f6c63",
+  "basalt": "#6f6a66",
+  "beige stone": "#d6c4a8",
+  "paris limestone": "#d8cdb8",
+  "pale plaster": "#e7e1d6",
+  "yellow plaster (St Petersburg)": "#d9b86a",
+  "ochre stucco": "#d4a865",
+  "red brick": "#9a4b3c",
+  "dark red brick": "#7d3a30",
+  "tan brick (Kyiv)": "#b39478",
+  "silicate brick (white-grey)": "#d5d2c8",
+  "grey concrete": "#aeaaa3",
+  "soviet panel light": "#c9c6bd",
+  "soviet panel tile beige": "#d3c7b2",
+  "berlin altbau stucco grey": "#cbc4b6",
+  "berlin altbau stucco ochre": "#d9c39a"
+ },
+ "roofs": {
+  "zinc (Paris)": "#878e92",
+  "grey sheet (Yerevan)": "#c3c8bb",
+  "slate / asbestos sheet": "#959186",
+  "terracotta tiles": "#a5523a",
+  "dark tiles": "#6b3d30",
+  "copper green": "#6f9c8a",
+  "bitumen flat": "#5f6163",
+  "gravel flat": "#a9a59c",
+  "black metal": "#3d3f42"
+ },
+ "details": {
+  "window glass": "#33414b",
+  "white frame": "#e8e4dc",
+  "brown frame": "#6b4a33",
+  "dark frame": "#2b2b2c",
+  "iron railing": "#262422",
+  "dark green door": "#2f3a34",
+  "brown door": "#5b3a2a",
+  "shop glass": "#2c3a44"
+ }
+}

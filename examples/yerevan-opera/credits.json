@@ -1,0 +1,65 @@
+{
+ "model": "Opera and Ballet Theatre, Yerevan",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "tiny-buildings (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/relation/1267677",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Aram Khchaturyan Monument in Yerevan.jpg",
+   "used_for": "north hall: pilasters, two window rows, colonnade storey, colour",
+   "author": "517design at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "date": "15 March 2010 (origi",
+   "url": "https://commons.wikimedia.org/wiki/File:Aram_Khchaturyan_Monument_in_Yerevan.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Opera House, Yerevan (5211184249).jpg",
+   "used_for": "south front: arched ground windows, colonnade, central block behind",
+   "author": "Shaun Dunphy from Lindfield, United Kingdom",
+   "license": "CC BY-SA 2.0",
+   "date": "2010-09-24 15:31",
+   "url": "https://commons.wikimedia.org/wiki/File:Opera_House,_Yerevan_(5211184249).jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Freedom sq. Yerevan.jpg",
+   "used_for": "aerial: the tall central block with its attic, flat roofs",
+   "author": "Spetsnaz 1981",
+   "license": "CC BY 2.0",
+   "date": "2013-09-27 17:39:17",
+   "url": "https://commons.wikimedia.org/wiki/File:Freedom_sq._Yerevan.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Армянский театр оперы и балета2.JPG",
+   "used_for": "the big arch into a side courtyard",
+   "author": "Асатрян Армен",
+   "license": "Public domain",
+   "date": "2007",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%BE%D0%BF%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B1%D0%B0%D0%BB%D0%B5%D1%82%D0%B02.JPG"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "roof colour, terrace ring, shadow",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap relation/1267677 and way/412870637",
+   "used_for": "outline of the halls and wings, the courtyards, the tall central block"
+  }
+ ]
+}

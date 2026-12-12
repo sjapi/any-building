@@ -1,0 +1,809 @@
+{
+ "parts": [
+  {
+   "id": "osm",
+   "floors": null,
+   "wall_height": null,
+   "base": 0,
+   "edges": [
+    {
+     "i": 0,
+     "len": 15.0,
+     "faces": "E",
+     "normal": [
+      0.997,
+      -0.074
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 1,
+     "len": 7.2,
+     "faces": "SE",
+     "normal": [
+      0.606,
+      -0.795
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 2,
+     "len": 10.1,
+     "faces": "E",
+     "normal": [
+      0.998,
+      -0.056
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 3,
+     "len": 8.1,
+     "faces": "NE",
+     "normal": [
+      0.698,
+      0.716
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 4,
+     "len": 14.4,
+     "faces": "E",
+     "normal": [
+      0.998,
+      -0.055
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 5,
+     "len": 11.2,
+     "faces": "N",
+     "normal": [
+      0.055,
+      0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 6,
+     "len": 9.4,
+     "faces": "E",
+     "normal": [
+      0.973,
+      0.231
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 7,
+     "len": 4.9,
+     "faces": "NE",
+     "normal": [
+      0.908,
+      0.419
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 8,
+     "len": 3.6,
+     "faces": "NE",
+     "normal": [
+      0.85,
+      0.527
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 9,
+     "len": 7.5,
+     "faces": "NE",
+     "normal": [
+      0.785,
+      0.619
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 10,
+     "len": 8.2,
+     "faces": "NE",
+     "normal": [
+      0.6,
+      0.8
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 11,
+     "len": 7.5,
+     "faces": "N",
+     "normal": [
+      0.33,
+      0.944
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 12,
+     "len": 3.6,
+     "faces": "N",
+     "normal": [
+      0.132,
+      0.991
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 13,
+     "len": 7.1,
+     "faces": "N",
+     "normal": [
+      0.015,
+      1.0
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 14,
+     "len": 3.5,
+     "faces": "N",
+     "normal": [
+      -0.08,
+      0.997
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 15,
+     "len": 3.4,
+     "faces": "N",
+     "normal": [
+      -0.253,
+      0.967
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 16,
+     "len": 3.4,
+     "faces": "N",
+     "normal": [
+      -0.33,
+      0.944
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 17,
+     "len": 6.2,
+     "faces": "NW",
+     "normal": [
+      -0.498,
+      0.867
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 18,
+     "len": 7.4,
+     "faces": "NW",
+     "normal": [
+      -0.633,
+      0.774
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 19,
+     "len": 7.6,
+     "faces": "NW",
+     "normal": [
+      -0.797,
+      0.604
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 20,
+     "len": 4.6,
+     "faces": "NW",
+     "normal": [
+      -0.905,
+      0.426
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 21,
+     "len": 4.6,
+     "faces": "W",
+     "normal": [
+      -0.962,
+      0.273
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 22,
+     "len": 13.5,
+     "faces": "N",
+     "normal": [
+      0.055,
+      0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 23,
+     "len": 15.2,
+     "faces": "W",
+     "normal": [
+      -0.998,
+      0.056
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 24,
+     "len": 8.2,
+     "faces": "NW",
+     "normal": [
+      -0.611,
+      0.792
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 25,
+     "len": 9.5,
+     "faces": "W",
+     "normal": [
+      -0.998,
+      0.055
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 26,
+     "len": 7.5,
+     "faces": "SW",
+     "normal": [
+      -0.733,
+      -0.681
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 27,
+     "len": 15.4,
+     "faces": "W",
+     "normal": [
+      -0.998,
+      0.058
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 28,
+     "len": 12.0,
+     "faces": "S",
+     "normal": [
+      -0.057,
+      -0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 29,
+     "len": 8.4,
+     "faces": "W",
+     "normal": [
+      -0.98,
+      -0.197
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 30,
+     "len": 3.0,
+     "faces": "SW",
+     "normal": [
+      -0.915,
+      -0.402
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 31,
+     "len": 9.9,
+     "faces": "SW",
+     "normal": [
+      -0.821,
+      -0.571
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 32,
+     "len": 3.8,
+     "faces": "SW",
+     "normal": [
+      -0.752,
+      -0.659
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 33,
+     "len": 6.2,
+     "faces": "SW",
+     "normal": [
+      -0.625,
+      -0.781
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 34,
+     "len": 7.6,
+     "faces": "SW",
+     "normal": [
+      -0.426,
+      -0.905
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 35,
+     "len": 8.2,
+     "faces": "S",
+     "normal": [
+      -0.158,
+      -0.987
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 36,
+     "len": 8.1,
+     "faces": "S",
+     "normal": [
+      0.068,
+      -0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 37,
+     "len": 5.3,
+     "faces": "S",
+     "normal": [
+      0.227,
+      -0.974
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 38,
+     "len": 6.7,
+     "faces": "SE",
+     "normal": [
+      0.439,
+      -0.898
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 39,
+     "len": 8.1,
+     "faces": "SE",
+     "normal": [
+      0.692,
+      -0.722
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 40,
+     "len": 8.0,
+     "faces": "SE",
+     "normal": [
+      0.813,
+      -0.582
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 41,
+     "len": 9.8,
+     "faces": "SE",
+     "normal": [
+      0.906,
+      -0.422
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 42,
+     "len": 13.2,
+     "faces": "S",
+     "normal": [
+      -0.073,
+      -0.997
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 43,
+     "len": 15.0,
+     "faces": "E",
+     "normal": [
+      0.998,
+      -0.056
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 44,
+     "len": 11.1,
+     "faces": "S",
+     "normal": [
+      -0.055,
+      -0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 45,
+     "len": 5.6,
+     "faces": "SW",
+     "normal": [
+      -0.694,
+      -0.72
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 46,
+     "len": 7.9,
+     "faces": "W",
+     "normal": [
+      -0.998,
+      0.056
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 47,
+     "len": 5.0,
+     "faces": "NW",
+     "normal": [
+      -0.655,
+      0.755
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 48,
+     "len": 11.8,
+     "faces": "N",
+     "normal": [
+      0.056,
+      0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 49,
+     "len": 11.2,
+     "faces": "N",
+     "normal": [
+      0.055,
+      0.998
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 50,
+     "len": 5.0,
+     "faces": "NE",
+     "normal": [
+      0.733,
+      0.68
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 51,
+     "len": 7.9,
+     "faces": "E",
+     "normal": [
+      0.999,
+      -0.055
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 52,
+     "len": 5.6,
+     "faces": "SE",
+     "normal": [
+      0.609,
+      -0.793
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 53,
+     "len": 10.6,
+     "faces": "S",
+     "normal": [
+      -0.054,
+      -0.999
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    },
+    {
+     "i": 54,
+     "len": 15.0,
+     "faces": "W",
+     "normal": [
+      -0.999,
+      0.054
+     ],
+     "street": false,
+     "road": null,
+     "party": 0.0,
+     "bays": 0,
+     "kind": "custom"
+    }
+   ]
+  }
+ ],
+ "lod": 0,
+ "triangles": 20587,
+ "materials": {
+  "trim": 10038,
+  "reveal": 3360,
+  "frame": 3316,
+  "wall": 2216,
+  "glass": 910,
+  "parapet": 260,
+  "plinth": 220,
+  "roof_flat": 133,
+  "roof_trim": 130,
+  "reveal_dark": 4
+ },
+ "glb_check": [
+  "GLB OK: 20587 triangles, 10 materials, 103.8 x 107.2 m footprint box, 35.0 m high, 729 KB"
+ ],
+ "detail_used": "low",
+ "previews": [
+  "previews/hero.jpg",
+  "previews/north.jpg",
+  "previews/east.jpg",
+  "previews/south.jpg",
+  "previews/west.jpg",
+  "previews/top.jpg"
+ ],
+ "seconds": 11.7
+}
