@@ -92,6 +92,69 @@ def height_of(t):
     return None, None
 
 
+OSM_API = 'https://api.openstreetmap.org/api/0.6'
+
+
+def _api_geom(raw):
+    """OSM API 0.6 JSON -> Overpass-like elements: ways get `geometry`, relation members get theirs."""
+    nodes = {e['id']: e for e in raw['elements'] if e['type'] == 'node'}
+    ways = {}
+    for e in raw['elements']:
+        if e['type'] == 'way':
+            pts = [nodes[n] for n in e.get('nodes', []) if n in nodes]
+            if len(pts) == len(e.get('nodes', [])):
+                ways[e['id']] = dict(e, geometry=[{'lat': n['lat'], 'lon': n['lon']} for n in pts])
+    rels = {}
+    for e in raw['elements']:
+        if e['type'] == 'relation':
+            mem = [dict(m, geometry=ways[m['ref']]['geometry']) if m['type'] == 'way' and m['ref'] in ways else m
+                   for m in e.get('members', [])]
+            rels[e['id']] = dict(e, members=mem)
+    return ways, rels
+
+
+def osm_api_elements(typ, oid, lat, lon, radius):
+    """Fallback when every Overpass server is down: the main OSM API (no key, light use only).
+    Target from /{type}/{id}/full, surroundings from /map?bbox= (small box around it)."""
+    import math
+    target = None
+    if typ:
+        print(f'  falling back to the OpenStreetMap API for {typ}/{oid}', file=sys.stderr, flush=True)
+        ways, rels = _api_geom(net.get_json(f'{OSM_API}/{typ}/{oid}/full.json', gap=1.5))
+        target = (ways if typ == 'way' else rels).get(int(oid))
+        if target is None:
+            sys.exit(f'{typ}/{oid} not found through the OpenStreetMap API either')
+        pll = polygon_ll(target)
+        if pll is None or pll.is_empty:
+            sys.exit(f'{typ}/{oid} has no closed outline')
+        lon, lat = pll.centroid.x, pll.centroid.y
+        minx, miny, maxx, maxy = pll.bounds
+    else:
+        minx = maxx = lon
+        miny = maxy = lat
+    r = radius + 30
+    dlat = r / 111320
+    dlon = r / (111320 * math.cos(math.radians(lat)))
+    bbox = f'{minx - dlon:.6f},{miny - dlat:.6f},{maxx + dlon:.6f},{maxy + dlat:.6f}'
+    els = []
+    try:
+        ways, rels = _api_geom(net.get_json(f'{OSM_API}/map.json?bbox={bbox}', gap=1.5, timeout=120))
+        els = [e for e in list(ways.values()) + list(rels.values())
+               if any(k in e.get('tags', {}) for k in ('building', 'building:part', 'highway'))]
+    except RuntimeError as e:
+        print(f'  surroundings not available from the OSM API ({e}); continuing with the building only',
+              file=sys.stderr, flush=True)
+    if target is None:
+        from shapely.geometry import Point
+        pt = Point(lon, lat)
+        hits = [e for e in els if 'building' in e.get('tags', {}) and (p := polygon_ll(e)) is not None and p.contains(pt)]
+        if not hits:
+            sys.exit('no building outline contains that point (OpenStreetMap API fallback)')
+        target = min(hits, key=lambda e: polygon_ll(e).area)
+    key = (target['type'], target['id'])
+    return {'elements': [target] + [e for e in els if (e['type'], e['id']) != key]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('id', nargs='?', help='way/123 or relation/123')
@@ -118,7 +181,12 @@ def main():
  way["building:part"](around.t:{a.radius});relation["building:part"](around.t:{a.radius});
  way["highway"](around.t:{a.radius + 30}););
 out body geom;"""
-    data = net.overpass(q)
+    try:
+        data = net.overpass(q)
+    except RuntimeError as e:
+        print(f'  {e}', file=sys.stderr, flush=True)
+        typ_, _, oid_ = (a.id or '').partition('/')
+        data = osm_api_elements(typ_ or None, oid_, a.lat, a.lon, a.radius)
     els = data['elements']
     if not els:
         sys.exit('Overpass returned nothing: wrong id, or no building contains that point.')

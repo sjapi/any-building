@@ -77,3 +77,5 @@
 - viewer.html shows nothing - it needs internet for three.js from cdn.jsdelivr.net; check the browser console. With
   `--no-embed` it needs to be served over http.
 - `validate_glb.py --khronos` runs the official Khronos validator through `npx @gltf-transform/cli` (needs Node.js).
+
+- Every Overpass server busy (HTTP 429/504): `fetch_osm.py` falls back to the main OpenStreetMap API by itself (the building from `/full`, surroundings from a small `/map` box). Just rerun it; no need to wait or edit scripts.
