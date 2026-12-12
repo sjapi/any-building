@@ -8,23 +8,12 @@ Your AI assistant finds the building on the map, looks at photos and satellite i
 
 ## Examples
 
-Each of the first three was made from that one sentence, nothing else, in about 6–7 minutes.
+Each was made from one sentence, nothing else, in about 6–7 minutes.
 
-**Empire State Building, New York**
-
-![Empire State Building, made by any-building](examples/empire-state-building/previews/hero.jpg)
-
-**Sydney Opera House**
-
-![Sydney Opera House, made by any-building](examples/sydney-opera-house/previews/west.jpg)
-
-**Taj Mahal, Agra**
-
-![Taj Mahal, made by any-building](examples/taj-mahal/previews/hero.jpg)
-
-**Opera and Ballet Theatre, Yerevan**
-
-![Yerevan Opera, made by any-building](examples/yerevan-opera/previews/hero.jpg)
+| | |
+|:---:|:---:|
+| <img src="examples/empire-state-building/previews/hero.jpg" width="380" alt="Empire State Building, made by any-building"><br>**Empire State Building**, New York | <img src="examples/sydney-opera-house/previews/west.jpg" width="380" alt="Sydney Opera House, made by any-building"><br>**Sydney Opera House** |
+| <img src="examples/taj-mahal/previews/hero.jpg" width="380" alt="Taj Mahal, made by any-building"><br>**Taj Mahal**, Agra | <img src="examples/brno-cathedral/previews/hero.jpg" width="380" alt="Cathedral of St. Peter and Paul in Brno, made by any-building"><br>**Cathedral of St. Peter and Paul**, Brno |
 
 To spin a model around, open its `viewer.html` in the [examples](examples) folder.
 

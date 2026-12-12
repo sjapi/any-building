@@ -1,0 +1,65 @@
+{
+ "model": "Cathedral of Sts Peter and Paul",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "any-building (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/32877797",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Brno, katedrála sv. Petra a Pavla.jpg",
+   "used_for": "south side: window rhythm, roof shapes and colour, towers",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "date": "2010-04-01",
+   "url": "https://commons.wikimedia.org/wiki/File:Brno,_katedr%C3%A1la_sv._Petra_a_Pavla.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Brno, Petrov zezadu.JPG",
+   "used_for": "towers, pinnacles, gable between the towers",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 3.0",
+   "date": "2010-03-15",
+   "url": "https://commons.wikimedia.org/wiki/File:Brno,_Petrov_zezadu.JPG"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Petrov - panoramio (2).jpg",
+   "used_for": "whole massing from the south, roof colour",
+   "author": "Tomas Lollky",
+   "license": "CC BY 3.0",
+   "date": "Taken on 1 April 201",
+   "url": "https://commons.wikimedia.org/wiki/File:Petrov_-_panoramio_(2).jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Brno, katedrála sv. Petra a Pavla - kriz.jpg",
+   "used_for": "wall stone colour",
+   "author": "Petra B from München, Germany",
+   "license": "CC BY 2.0",
+   "date": "2008-03-17 12:48",
+   "url": "https://commons.wikimedia.org/wiki/File:Brno,_katedr%C3%A1la_sv._Petra_a_Pavla_-_kriz.jpg"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "roof colour, outline check",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap way/32877797 and building:parts 377366823-377366827, 962125777",
+   "used_for": "outline, volumes and heights of nave, chancel, towers, spires, ridge turret"
+  }
+ ]
+}

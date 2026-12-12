@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Brno Cathedral replaces the Yerevan Opera example; README examples shown as a 2×2 grid.
+
 ## 0.2.0 (2026-12-13)
 - Works in Codex and OpenCode too (Codex plugin and marketplace files, agent-neutral instructions, install guide).
 - If every Overpass server is busy, OpenStreetMap data is fetched from the main OpenStreetMap API instead.

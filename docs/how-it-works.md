@@ -56,7 +56,7 @@ Optional Sketchfab upload (`SKETCHFAB_TOKEN` in the environment, dry run first) 
 ## Examples in detail
 
 `examples/` holds four finished results (generator, GLB, previews, viewer, credits). Each `viewer.html` has the model
-built in, so it opens straight from disk. The Empire State Building, the Sydney Opera House and the Taj Mahal were each
+built in, so it opens straight from disk. All four were
 made from scratch in a fresh session from one sentence ("make a 3D model of ..."), with no other help.
 
 | | building | made from | triangles | time | cost |
@@ -64,6 +64,6 @@ made from scratch in a fresh session from one sentence ("make a 3D model of ..."
 | `empire-state-building` | Empire State Building, New York | one sentence | 12.7k | 7 min | $1.44 |
 | `sydney-opera-house` | Sydney Opera House | one sentence | 5.1k | 6 min | $1.15 |
 | `taj-mahal` | Taj Mahal, Agra | one sentence | 12.6k | 6 min | $1.30 |
-| `yerevan-opera` | Opera and Ballet Theatre, Yerevan | built while developing the skill | 20.6k | - | - |
+| `brno-cathedral` | Cathedral of St. Peter and Paul, Brno | one sentence | 8.7k | 7 min | $1.32 |
 
 Cost is the Claude API usage of that session, as reported by Claude Code.
