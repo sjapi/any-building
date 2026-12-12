@@ -1,6 +1,6 @@
 {
   "name": "any-building",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make a stylized low-poly 3D model (GLB) of any real building or landmark: OpenStreetMap footprint and height, photos and satellite as evidence, a generator written for that building, preview renders, a 3D viewer page, credits and an optional Sketchfab upload.",
   "author": {
     "name": "sjapi"

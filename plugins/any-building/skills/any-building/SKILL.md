@@ -4,7 +4,7 @@ description: Builds a stylized low-poly 3D model (GLB) of a real building or lan
 license: MIT
 compatibility: Works in any agent that runs shell commands and can view images (Claude Code, Codex, OpenCode). Needs uv (Python 3.10+ is fetched by uv) and internet access to OpenStreetMap (Nominatim, Overpass), Wikimedia Commons and Esri World Imagery. Node.js/npx is optional (Khronos glTF validator). No GPU or browser needed.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: sjapi
   style: Tiny Yerevan (https://tiny-yerevan.sjapi.tech)
 ---
