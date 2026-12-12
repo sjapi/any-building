@@ -6,7 +6,7 @@ Turn any real building into a 3D model, just by asking.
 
 Your AI assistant finds the building on the map, looks at photos and satellite images, builds a 3D model, and checks it against the photos until it looks right.
 
-![Three example models: the Yerevan Opera, a Kyiv apartment block, a Paris corner building](examples/preview.jpg)
+![Four models made by this skill: the Rossia Cinema in Yerevan, a Paris corner building, the Yerevan Opera, a Kyiv apartment block](examples/preview.jpg)
 
 ## What you get
 
