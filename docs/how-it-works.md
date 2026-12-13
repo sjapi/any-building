@@ -55,8 +55,8 @@ Optional Sketchfab upload (`SKETCHFAB_TOKEN` in the environment, dry run first) 
 
 ## Examples in detail
 
-`examples/` holds four finished results (generator, GLB, previews, viewer, credits). Each `viewer.html` has the model
-built in, so it opens straight from disk. All four were
+`examples/` holds six finished results (generator, GLB, previews, viewer, credits). Each `viewer.html` has the model
+built in, so it opens straight from disk. All six were
 made from scratch in a fresh session from one sentence ("make a 3D model of ..."), with no other help.
 
 | | building | made from | triangles | time |
@@ -65,3 +65,5 @@ made from scratch in a fresh session from one sentence ("make a 3D model of ..."
 | `sydney-opera-house` | Sydney Opera House | one sentence | 5.1k | 6 min |
 | `taj-mahal` | Taj Mahal, Agra | one sentence | 12.6k | 6 min |
 | `brno-cathedral` | Cathedral of St. Peter and Paul, Brno | one sentence | 8.7k | 7 min |
+| `petronas-towers` | Petronas Twin Towers, Kuala Lumpur | one sentence | 24.2k | 6 min |
+| `big-ben` | Big Ben (Elizabeth Tower), London | one sentence | 16.1k | 7 min |

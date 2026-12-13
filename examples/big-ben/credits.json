@@ -1,0 +1,65 @@
+{
+ "model": "Elizabeth Tower (Big Ben)",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "any-building (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/123557148",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Big Ben, London (7601809348).jpg",
+   "used_for": "clock stage, belfry, roof lucarnes, pinnacles, stone colour",
+   "author": "Berit from Redhill/Surrey, UK",
+   "license": "CC BY 2.0",
+   "date": "2011-09-23 13:34",
+   "url": "https://commons.wikimedia.org/wiki/File:Big_Ben,_London_(7601809348).jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:London (UK), Elizabeth Tower, -Big Ben- -- 2010 -- 1979.jpg",
+   "used_for": "clock dial surround, corbel band, shaft ribs",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "date": "Taken on 28 March 20",
+   "url": "https://commons.wikimedia.org/wiki/File:London_(UK),_Elizabeth_Tower,_-Big_Ben-_--_2010_--_1979.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Elizabeth Tower, home of Big Ben - panoramio.jpg",
+   "used_for": "shaft tiers: lancets, string courses, vertical ribs",
+   "author": "fabiolah",
+   "license": "CC BY 3.0",
+   "date": "Taken on 5 April 200",
+   "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower,_home_of_Big_Ben_-_panoramio.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Big Ben - panoramio (18).jpg",
+   "used_for": "overall proportions, roof and spire colour",
+   "author": "AudaCity3371",
+   "license": "CC BY-SA 3.0",
+   "date": "Taken on 18 November",
+   "url": "https://commons.wikimedia.org/wiki/File:Big_Ben_-_panoramio_(18).jpg"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "footprint check, roof colour",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap way/123557148 and 31 building:part ways",
+   "used_for": "outline, rotation, stage heights and widths, lucarne rows, spire"
+  }
+ ]
+}

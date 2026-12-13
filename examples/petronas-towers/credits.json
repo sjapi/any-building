@@ -1,0 +1,48 @@
+{
+ "model": "Petronas Twin Towers",
+ "style": "Tiny Yerevan look (https://tiny-yerevan.sjapi.tech)",
+ "generator": "any-building (MIT)",
+ "data": [
+  {
+   "source": "OpenStreetMap",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/279944536",
+   "note": "Footprint, height and tags from OpenStreetMap. A model derived from them is a Produced Work: keep this attribution when you share it."
+  }
+ ],
+ "photos": [
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:Kuala Lumpur's Petronas Towers - panoramio.jpg",
+   "used_for": "setback profile, steel bands, crown, ball and needle, glass colour",
+   "author": "AudaCity3371",
+   "license": "CC BY-SA 3.0",
+   "date": "Taken on 5 January 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur%27s_Petronas_Towers_-_panoramio.jpg"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "title": "File:The Petronas Towers (18951739856).jpg",
+   "used_for": "skybridge and its V legs, bustles",
+   "author": "Jorge Láscar from Melbourne, Australia",
+   "license": "CC BY 2.0",
+   "date": "Taken on 20 April 20",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Petronas_Towers_(18951739856).jpg"
+  }
+ ],
+ "imagery": [
+  {
+   "source": "Esri World Imagery",
+   "used_for": "layout check only (strong lean)",
+   "attribution": "Powered by Esri. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (World Imagery basemap, used only as a visual reference while modelling; not included in the model)"
+  }
+ ],
+ "other": [
+  {
+   "source": "OpenStreetMap",
+   "title": "way/279944536 and 25 building:part ways",
+   "used_for": "tier outlines, tier heights, bustles, skybridge level"
+  }
+ ]
+}

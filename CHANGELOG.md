@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New examples: Petronas Towers and Big Ben, each on Sketchfab.
 - Brno Cathedral replaces the Yerevan Opera example; README examples shown as a 2×2 grid.
 
 ## 0.2.0 (2026-12-13)
