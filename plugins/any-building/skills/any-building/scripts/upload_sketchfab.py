@@ -6,8 +6,8 @@
 
   SKETCHFAB_TOKEN=... uv run upload_sketchfab.py charents-st-4 [--private] [--draft] [--license by] [--dry-run]
 
-Reads <dir>/model.glb, spec.json and credits.json. The description carries every credit (OpenStreetMap ODbL, photo
-authors and licenses, "Powered by Esri" when satellite imagery was used as a reference, the Tiny Yerevan style).
+Reads <dir>/model.glb, credits.json and (if present) spec.json. The description carries every credit (OpenStreetMap ODbL, photo
+authors and licenses, "Powered by Esri" when satellite imagery was used as a reference, a link to any-building).
 Default license: CC BY 4.0 ("by"). The token is read from the SKETCHFAB_TOKEN environment variable only and is never
 printed. --dry-run prints the request fields and sends nothing. The result (uid, URL) goes to <dir>/sketchfab.json.
 """
@@ -30,24 +30,32 @@ LICENSES = {'by', 'by-sa', 'by-nd', 'by-nc', 'by-nc-sa', 'by-nc-nd', 'cc0'}
 
 
 def describe(spec, cr):
-    lines = [f'{spec["name"]}' + (f', {spec["city"]}' if spec.get('city') else '') + '.',
-             'Stylized low-poly model made with any-building in the Tiny Yerevan style (https://tiny-yerevan.sjapi.tech).', '']
+    lines = [f'{spec["name"]}' + (f', {spec["city"]}' if spec.get('city') else '') + '.', '',
+             'Made with any-building: an open-source AI skill that turns any real building into a 3D model from one '
+             'sentence, like "make a 3D model of the Empire State Building". Works in Claude Code, Codex and OpenCode.',
+             'Get it: https://github.com/sjapi/any-building', '']
     if spec.get('limits'):
         lines += [f'Limits: {spec["limits"]}', '']
-    lines.append('Credits:')
+    lines.append('Credits (photos and imagery were used only as visual reference, not as textures):')
     for d in cr.get('data', []):
         lines.append(f'- Footprint and height: {d["attribution"]} ({d["license"]}), {d.get("url", "")}')
     for p in cr.get('photos', []):
         who = p.get('author') or p.get('source')
         lines.append(f'- Reference photo: {p.get("title") or p.get("url") or "photo"} by {who}'
-                     + (f' ({p["license"]})' if p.get('license') else '') + ' - used by eye, not as a texture')
+                     + (f' ({p["license"]})' if p.get('license') else ''))
     for i in cr.get('imagery', []):
         lines.append(f'- Reference imagery: {i.get("attribution") or i.get("source")}')
-    return '\n'.join(lines)[:1024 * 3]
+    out = '\n'.join(lines)
+    dropped = 0
+    while len(out) > 1024 and len(lines) > 6:  # Sketchfab caps descriptions at 1024 characters
+        lines.pop(-2 if lines[-1].startswith('- Reference imagery') else -1)
+        dropped += 1
+        out = '\n'.join(lines + [f'- and {dropped} more reference photo(s), credited in credits.json next to the model'])
+    return out[:1024]
 
 
 def tags(spec):
-    raw = ['any-building', 'lowpoly', 'architecture', 'building', 'stylized', spec.get('city', ''), spec.get('grammar', '')]
+    raw = ['any-building', 'lowpoly', 'architecture', 'building', 'stylized', 'ai', 'claude-code', spec.get('city', ''), spec.get('grammar', '')]
     out = []
     for t in raw:
         t = re.sub(r'[^a-z0-9-]+', '-', str(t).lower()).strip('-')[:48]
@@ -104,8 +112,9 @@ def main():
     glb = d / 'model.glb'
     if not glb.exists():
         sys.exit(f'{glb} not found: run build.py first')
-    spec = json.loads((d / 'spec.json').read_text())
     cr = json.loads((d / 'credits.json').read_text()) if (d / 'credits.json').exists() else {}
+    spec = json.loads((d / 'spec.json').read_text()) if (d / 'spec.json').exists() else {}
+    spec.setdefault('name', a.name or cr.get('model') or d.name)
     if a.license not in LICENSES:
         sys.exit(f'--license must be one of {sorted(LICENSES)}')
     fields = {'name': (a.name or spec['name'])[:48], 'description': describe(spec, cr), 'tags': tags(spec),
